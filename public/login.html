@@ -1,0 +1,41 @@
+<?php
+// Simple login page — store cashier name in localStorage and redirect to index.php
+?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Aplikasi Kasir</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-bg">
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="login-avatar">👤</div>
+      <h1 class="login-title">Login Kasir</h1>
+      <p class="login-sub">Masukan nama untuk mulai rekap</p>
+
+      <form id="loginForm" class="login-form">
+        <input type="text" id="cashierName" name="cashierName" placeholder="Masukkan nama" required autocomplete="off">
+        <button type="submit" class="login-btn">Masuk Sekarang</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Redirect if already logged in
+    if (localStorage.getItem('cashier_name')) {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('cashierName').value.trim();
+      if (!name) { alert('Silakan masukkan nama kasir'); return; }
+      localStorage.setItem('cashier_name', name);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

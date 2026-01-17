@@ -1,0 +1,109 @@
+/* Index (Input Rekap) page specific styles */
+.center-card {
+  max-width: 720px;
+  width: 100%;
+  margin: 28px auto;
+  padding: 22px;
+  border-radius: 18px;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  font-size: 20px;
+  margin: 0;
+  color: #ba9e30;
+  font-weight: 800;
+}
+.product-row {
+  display: flex;
+  gap: 12px;
+}
+.product-pill {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f7fafb;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.product-pill .product-name {
+  font-weight: 800;
+}
+.payment-row {
+  display: flex;
+  gap: 12px;
+}
+.payment-card {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f7fafb;
+  border: 2px solid transparent;
+  text-align: center;
+}
+.save-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 30px;
+  font-weight: 900;
+}
+.total-box {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 14px;
+}
+
+/* Responsive rules */
+@media (max-width: 880px) {
+  .center-card {
+    margin: 18px;
+    padding: 18px;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .product-row {
+    gap: 10px;
+  }
+  .product-pill {
+    padding: 12px;
+  }
+  .payment-row {
+    gap: 8px;
+  }
+  .qty-input {
+    font-size: 36px;
+    width: 84px;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-row,
+  .payment-row {
+    flex-direction: column;
+  }
+  .product-pill,
+  .payment-card {
+    width: 100%;
+    display: block;
+  }
+  .qty-input {
+    font-size: 28px;
+    width: 72px;
+  }
+  .card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .total-box {
+    width: 100%;
+    text-align: center;
+  }
+  .save-btn {
+    padding: 14px;
+  }
+}

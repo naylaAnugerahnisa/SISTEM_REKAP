@@ -1,0 +1,241 @@
+<?php
+// Home page — reads cashier name from localStorage (client-side)
+?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Home - Aplikasi Kasir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <div class="logo"><img src="asset/LOGO.PNG" alt="RuaRasa" class="site-logo" /></div>
+        <div class="app-name">RuaRasa</div>
+      </div>
+      <div class="header-right">
+        <div class="greeting-wrap"><span id="greeting">Halo, -</span></div>
+        <button class="profile-btn" aria-haspopup="true" aria-expanded="false">
+          <div class="profile-badge">N</div>
+        </button>
+        <div class="profile-dropdown" role="menu">
+          <div class="pd-card">
+            <a href="index.html" class="pd-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#ba9e30" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Input Rekap</span></a>
+            <a href="history.html" class="pd-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12A9 9 0 1 1 12 3v3" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Riwayat</span></a>
+            <a href="dashboard.html" class="pd-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3h18v4H3zM3 17h18v4H3zM3 10h18v4H3z" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+            <div class="pd-sep"></div>
+            <a href="login.html" class="pd-item muted logout-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 17l5-5-5-5M21 12H9" stroke="#d97706" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logout</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card center-card">
+      <div class="card-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="card-icon"> <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="3" fill="#fff7d6"/><path d="M7 10h3v4H7zM14 10h3v4h-3z" fill="#ba9e30"/></svg></div>
+          <h3 class="card-title">Input Rekap</h3>
+        </div>
+        <!-- total badge moved below ticket counter -->
+      </div>
+
+      <div class="field">
+        <div class="field-label">1. PILIH PRODUK</div>
+        <div class="product-row">
+          <button type="button" class="product-pill active" data-value="Immersive Studio" data-price="25000">
+            <span class="pay-emoji">🎫</span>
+            <div class="pay-label">
+              <div class="product-name">IMMERSIVE STUDIO</div>
+              <div class="product-price">25.000</div>
+            </div>
+          </button>
+          <button type="button" class="product-pill" data-value="Kid Zone" data-price="20000">
+            <span class="pay-emoji">🎟️</span>
+            <div class="pay-label">
+              <div class="product-name">KID ZONE</div>
+              <div class="product-price">20.000</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">2. JUMLAH TIKET</div>
+        <div class="counter" style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px">
+          <button class="btn large outline" data-action="dec">−</button>
+          <input type="number" id="qty" min="1" value="1" class="qty-input" style="width:120px;text-align:center;font-size:48px;border-radius:18px;border:1px solid #f1f4f4;padding:8px;background:#f7fafb">
+          <button class="btn large" data-action="inc">＋</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:12px;text-align:center">
+        <div class="total-box" style="background:var(--primary-200);display:inline-block;padding:10px 18px;border-radius:14px;color:var(--primary);font-weight:800">TOTAL BAYAR<br><span style="font-size:20px"><span id="totalPay">25.000</span></span></div>
+      </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">3. METODE BAYAR</div>
+        <div class="payment-row" style="margin-top:8px">
+          <button type="button" class="payment-card active" data-value="CASH"> <span class="pay-emoji">💵</span> <div class="pay-label">CASH</div> </button>
+          <button type="button" class="payment-card" data-value="QRIS"> <span class="pay-emoji">📱</span> <div class="pay-label">QRIS</div> </button>
+        </div>
+      </div>
+
+      <div style="margin-top:22px">
+        <button id="saveBtn" class="save-btn">Simpan Transaksi →</button>
+      </div>
+
+      <input type="hidden" id="productSelect" value="Immersive Studio">
+      <input type="hidden" id="paymentInput" value="CASH">
+    </section>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function syncActiveProduct() {
+  productPills.forEach(btn => {
+    if (btn.dataset.value === selectedProduct) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+}
+
+      // ensure DB available
+      RuaRasaDB.openDB().then(function(){ console.log('IndexedDB ready'); }).catch(function(err){ console.error('DB open failed', err); });
+
+      function ensureLoggedIn() {
+        var name = localStorage.getItem('cashier_name');
+        if (!name) { window.location.href = 'login.html'; return null; }
+        return name;
+      }
+
+      var cashierName = ensureLoggedIn();
+      if (cashierName) document.getElementById('greeting').textContent = 'Halo, ' + cashierName;
+
+      // logout button removed from header — dropdown logout link handles sign-out
+
+      // product selection + price/total calculation (select-based)
+      // product pills + qty + payment card logic
+      var productSelect = document.getElementById('productSelect');
+      var productPills = document.querySelectorAll('.product-pill');
+      var paymentCards = document.querySelectorAll('.payment-card');
+      var qtyEl = document.getElementById('qty');
+      var paymentInput = document.getElementById('paymentInput');
+
+      var selectedProduct = productSelect.value || (productPills[0] && productPills[0].dataset.value);
+      var unitPrice = parseInt(productPills[0].dataset.price, 10) || 0;
+      var totalPayEl = document.getElementById('totalPay');
+
+      function formatRupiah(n){
+        try{ return (Number(n)||0).toLocaleString('id-ID', {style:'currency', currency:'IDR', maximumFractionDigits:0}); }
+        catch(e){ return 'Rp ' + (Number(n)||0).toLocaleString('id-ID'); }
+      }
+
+      function formatNumber(n){ return (Number(n) || 0).toLocaleString('id-ID'); }
+
+      function updatePriceDisplay(){
+        var qty = parseInt(qtyEl.value, 10) || 0;
+        var total = (unitPrice || 0) * (qty || 0);
+        if (totalPayEl) totalPayEl.textContent = formatRupiah(total).replace(/\u00A0/, ' ');
+      }
+
+      // Product selection: use delegated listener so clicks on inner elements still select the button.
+      var productRow = document.querySelector('.product-row');
+      if (productRow) {
+        // initialize active product from hidden input/state
+        var initial = productSelect && productSelect.value;
+        if (initial) {
+          var found = productRow.querySelector('.product-pill[data-value="' + initial + '"]');
+          productRow.querySelectorAll('.product-pill').forEach(function(p){ p.classList.remove('active'); });
+          if (found) found.classList.add('active');
+        }
+
+        productRow.addEventListener('click', function (e) {
+          var btn = e.target.closest('.product-pill');
+          if (!btn || !productRow.contains(btn)) return;
+          // Only one active at a time — mirror .payment-card behavior
+          productRow.querySelectorAll('.product-pill.active').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          selectedProduct = btn.dataset.value;
+          unitPrice = parseInt(btn.dataset.price, 10) || 0;
+          if (productSelect) productSelect.value = selectedProduct;
+          updatePriceDisplay();
+        }, { passive: true });
+      }
+
+      // Make payment selection logic identical (delegated + state sync)
+      var paymentRow = document.querySelector('.payment-row');
+      if (paymentRow) {
+        // initialize active payment from hidden input/state
+        var initialPay = paymentInput && paymentInput.value;
+        if (initialPay) {
+          var foundPay = paymentRow.querySelector('.payment-card[data-value="' + initialPay + '"]');
+          paymentRow.querySelectorAll('.payment-card').forEach(function(c){ c.classList.remove('active'); });
+          if (foundPay) foundPay.classList.add('active');
+        }
+
+        paymentRow.addEventListener('click', function (e) {
+          var card = e.target.closest('.payment-card');
+          if (!card || !paymentRow.contains(card)) return;
+          paymentRow.querySelectorAll('.payment-card.active').forEach(function(c){ c.classList.remove('active'); });
+          card.classList.add('active');
+          if (paymentInput) paymentInput.value = card.dataset.value;
+        }, { passive: true });
+      }
+
+      qtyEl.addEventListener('input', updatePriceDisplay);
+
+      // init total display
+      updatePriceDisplay();
+
+      document.getElementById('saveBtn').addEventListener('click', function (e) {
+        e.preventDefault && e.preventDefault();
+        var product = selectedProduct;
+        var qty = parseInt(qtyEl.value, 10);
+        var payment = paymentInput.value || 'CASH';
+
+        if (!product || product.trim() === '') { if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Pilih produk'); else alert('Pilih produk'); return; }
+        if (!qty || qty < 1) { if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Jumlah minimal 1'); else alert('Jumlah minimal 1'); return; }
+        if (!payment || payment.trim() === '') { if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Pilih metode pembayaran'); else alert('Pilih metode pembayaran'); return; }
+
+        var local_id = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : ('local-' + Date.now() + '-' + Math.floor(Math.random()*100000));
+
+        var tx = {
+          local_id: local_id,
+          product: product,
+          quantity: qty,
+          unit_price: unitPrice,
+          total_price: unitPrice * qty,
+          payment: payment,
+          timestamp: new Date().toISOString(),
+          cashier: cashierName,
+          synced: false,
+          closed_date: null
+        };
+
+        RuaRasaDB.openDB().then(function(){
+          return RuaRasaDB.addTransaction(tx);
+        }).then(function(id){
+          if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Transaksi berhasil disimpan (offline)'); else alert('Transaksi berhasil disimpan (offline)');
+          document.getElementById('qty').value = 1;
+        }).catch(function(err){
+          console.error('Add transaction failed', err);
+          if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Gagal menyimpan transaksi. Lihat console.'); else alert('Gagal menyimpan transaksi. Lihat console.');
+        });
+      });
+    });
+  </script>

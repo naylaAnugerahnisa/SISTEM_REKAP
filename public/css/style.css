@@ -1,0 +1,1031 @@
+/* Simple responsive CSS for the cashier app */
+:root {
+  --bg: #fffdf3; /* very light pastel yellow */
+  --card: #ffffff;
+  --accent: #ba9e30; /* warm mustard accent (updated) */
+  --muted: #6b5e3b;
+  --card-radius: 18px;
+}
+
+/* Mobile: convert table rows to stacked cards for narrow screens */
+@media (max-width: 800px) {
+  /* stacked card view for phones and small tablets */
+  .history-table {
+    box-shadow: none;
+  }
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    margin-bottom: 12px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 6px 18px rgba(10, 30, 20, 0.04);
+  }
+  .table td {
+    padding: 8px 6px;
+    border: none;
+    text-align: left;
+  }
+  .table td:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    color: #6b8a7f;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .table td[data-label="AKSI"] {
+    display: flex;
+    gap: 8px;
+  }
+  .table td[data-label="AKSI"] .btn {
+    flex: 1;
+  }
+
+  /* tighten card title and spacing for this range */
+  .history-view .card-title {
+    font-size: 28px;
+  }
+  .center-card {
+    margin: 12px;
+    padding: 14px;
+  }
+}
+
+/* Additional responsive breakpoints for tablets and small laptops */
+@media (max-width: 900px) {
+  .container {
+    max-width: 100%;
+    padding: 0 16px;
+    margin: 20px auto;
+  }
+  .center-card {
+    width: auto;
+    margin: 20px;
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .history-view {
+    padding: 18px;
+    max-height: calc(100vh - 100px);
+  }
+  .history-view .card-title {
+    font-size: 32px;
+  }
+  .table {
+    min-width: 640px;
+  }
+  .qty-input {
+    font-size: 40px;
+    width: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .save-btn {
+    padding: 14px;
+    font-size: 15px;
+  }
+  .payment-row {
+    gap: 10px;
+  }
+  .product-row {
+    gap: 8px;
+  }
+}
+
+/* Large screens: make history wider but centered */
+@media (min-width: 1200px) {
+  .history-view {
+    max-width: 1100px;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Segoe UI, Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: #111;
+}
+.container {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 24px;
+}
+/* Centered alert/confirm overlay used by AppUI.showAlert/showConfirm */
+.app-alert-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 99999;
+}
+.app-alert-box {
+  background: #fff;
+  min-width: 320px;
+  max-width: 92%;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+.app-alert-body {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: #0b2b2b;
+}
+.app-alert-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.app-alert-actions .btn {
+  min-width: 90px;
+}
+.app-alert-actions .btn.outline {
+  background: transparent;
+}
+.site-header {
+  background: hsl(48, 100%, 92%) !important; /* pastel yellow header */
+  border-bottom: 1px solid rgba(254, 239, 157, 0.04);
+  color: #111 !important;
+}
+
+/* Logo image in header */
+.brand .site-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: inline-block;
+}
+.brand .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+.login-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eefdf6; /* pale mint */
+  padding: 40px 20px;
+}
+.login-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+.login-card {
+  background: #fff;
+  border-radius: 28px;
+  padding: 48px 40px 36px;
+  box-shadow: 0 30px 40px rgba(20, 60, 50, 0.06);
+  text-align: center;
+}
+.login-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #ba9e30;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: -56px 0 12px 0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+.login-title {
+  font-size: 26px;
+  margin: 6px 0 4px 0;
+  color: #092035;
+  font-weight: 700;
+}
+.login-sub {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+.login-form input[type="text"] {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid #f0f3f2;
+  background: #f7faf8;
+  font-weight: 600;
+  color: #0d2330;
+}
+.login-btn {
+  background: #ba9e30;
+  color: #fff;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.login-btn:active {
+  transform: translateY(1px);
+}
+
+/* small responsive adjustments */
+@media (max-width: 420px) {
+  .login-card {
+    padding: 36px 20px;
+  }
+  .login-avatar {
+    margin-top: -46px;
+  }
+}
+
+.site-header {
+  background: #ba9e30 !important; /* pastel yellow header (consistent) */
+  color: #111 !important;
+  padding: 8px 0;
+}
+.site-header .container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-header .greeting-wrap {
+  margin: 0;
+  font-weight: 700;
+  color: #092035;
+}
+.site-header .brand .app-name {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  margin-left: 6px;
+}
+.site-header h2 {
+  color: #111;
+  margin: 0;
+  font-size: 18px;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-row .right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.header-row .cashier-label {
+  font-size: 12px;
+  opacity: 0.95;
+}
+
+.center-card {
+  width: 420px;
+  margin: 32px auto;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(18, 60, 50, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.card-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card-title {
+  text-align: left;
+  margin: 12px 0 18px 6px;
+  font-size: 20px;
+  color: #ffffff;
+}
+.field {
+  margin-bottom: 14px;
+}
+.field-label {
+  font-size: 11px;
+  color: #9fb0af;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.product-row {
+  display: flex;
+  gap: 12px;
+}
+.product-pill {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #f3faf6;
+  border: 2px solid transparent;
+  color: #0f3b2f;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+.product-pill.active {
+  background: var(--primary-200);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(11, 122, 74, 0.06);
+  color: var(--primary);
+}
+
+/* stronger selector to ensure product active state matches payment-card visually */
+.product-row .product-pill.active {
+  background: var(--primary-200) !important;
+  border-color: #013e24 !important;
+  box-shadow: 0 10px 20px rgba(11, 122, 74, 0.06) !important;
+}
+.product-row .product-pill.active .pay-label,
+.product-row .product-pill.active .product-name,
+.product-row .product-pill.active .product-price {
+  color: #043f26 !important;
+}
+
+.product-pill.active div {
+  color: var(--primary) !important;
+}
+
+/* Ensure non-active product pills keep the neutral background (not green) */
+.product-row .product-pill:not(.active) {
+  background: #f7fafb !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #1f3b36 !important;
+}
+.product-row .product-pill:not(.active) .product-name,
+.product-row .product-pill:not(.active) .product-price,
+.product-row .product-pill:not(.active) .pay-label {
+  color: inherit !important;
+}
+
+/* smooth transition for state change */
+.product-pill,
+.product-card,
+.payment-card {
+  transition: background-color 160ms ease, box-shadow 180ms ease,
+    border-color 160ms ease, color 120ms ease;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafb;
+  border-radius: 20px;
+  padding: 22px;
+  position: relative;
+}
+.qty-input {
+  font-size: 48px;
+  border: none;
+  background: transparent;
+  width: 100px;
+  text-align: center;
+  font-weight: 700;
+  color: #0f2430;
+}
+.qty-input:focus {
+  outline: none;
+}
+.qty-label {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  font-size: 12px;
+  color: #9fb0af;
+}
+
+.payment-row {
+  display: flex;
+  gap: 14px;
+}
+.payment-card {
+  flex: 1;
+  background: #f7fafb;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.payment-card .pay-emoji {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.payment-card .pay-label {
+  font-weight: 700;
+  font-size: 12px;
+  color: #1f3b36;
+}
+.payment-card.active {
+  background: var(--primary-200);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(11, 122, 74, 0.06);
+}
+
+/* Product pills should look and behave exactly like payment cards */
+.product-pill {
+  flex: 1;
+  background: #f7fafb;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.product-pill .pay-emoji {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.product-pill .pay-label {
+  font-weight: 700;
+  font-size: 12px;
+  color: #1f3b36;
+}
+.product-pill .product-name {
+  font-weight: 900;
+  color: inherit;
+}
+.product-pill .product-price {
+  font-size: 12px;
+  color: #9fb0af;
+  margin-top: 6px;
+  font-weight: 600;
+}
+.product-pill.active {
+  background: var(--primary-200);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(11, 122, 74, 0.06);
+  color: var(--primary);
+}
+
+.save-btn {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 18px;
+  border-radius: 40px;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 10px 30px rgba(11, 122, 74, 0.12);
+  cursor: pointer;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 86px;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid #eef2f2;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #97b6ad;
+  text-decoration: none;
+}
+.nav-item.active .nav-plus {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 24px;
+  font-size: 20px;
+}
+.nav-label {
+  font-size: 11px;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .center-card {
+    width: 320px;
+  }
+}
+
+/* History view specific styling to match the provided screenshot */
+.history-view {
+  width: 100%;
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 30px 42px;
+  border-radius: 22px;
+  /* fit within viewport and allow internal scrolling */
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+.history-view .card-title {
+  font-size: 44px;
+  margin: 0 0 7px 0;
+  letter-spacing: -0.6px;
+  color: #152231;
+  font-weight: 900;
+}
+.controls {
+  margin-bottom: 22px;
+}
+.controls .total-count {
+  color: #6d8f86;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.btn.outline.danger {
+  background: #fff6f6;
+  border: 1px solid #ffd9d9;
+  color: #d9534f;
+  padding: 12px 20px;
+  border-radius: 22px;
+  font-weight: 800;
+}
+
+/* ===============================
+   RIWAYAT TABLE – COMPACT MODE
+================================ */
+
+/* Header kolom */
+.history-table .table-head {
+  padding: 10px 14px !important;
+  font-size: 12px;
+  gap: 12px;
+}
+
+/* Item transaksi */
+.history-item {
+  display: flex;
+  gap: 12px;
+  padding: 8px 14px;
+  align-items: center;
+  font-size: 13px;
+}
+
+/* Kolom kiri (waktu) */
+.hi-left {
+  width: 60px;
+  text-align: center;
+}
+
+.time-large {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.date-small {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+/* Produk */
+.hi-product {
+  flex: 2;
+}
+
+.hi-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hi-sub {
+  font-size: 11px;
+}
+
+/* Quantity */
+.hi-qty-col {
+  width: 42px;
+  text-align: center;
+}
+
+.hi-qty {
+  font-size: 13px;
+}
+
+/* Total harga */
+.hi-total-col {
+  width: 90px;
+  text-align: right;
+}
+
+.hi-amount {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Metode & status */
+.hi-pay-col,
+.hi-status-col {
+  width: 70px;
+  text-align: center;
+}
+
+/* Aksi */
+.hi-actions-col {
+  width: 70px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Tombol kecil */
+.hi-actions-col .btn.small {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .hi-status-col,
+  .hi-pay-col {
+    display: none;
+  }
+
+  .hi-total-col {
+    width: 80px;
+  }
+}
+
+/* History list styles */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fbfdfb;
+  box-shadow: 0 6px 18px rgba(10, 30, 20, 0.03);
+}
+.history-item.locked {
+  opacity: 0.6;
+}
+.history-item .hi-left {
+  display: flex;
+  flex-direction: column;
+}
+.hi-title {
+  font-weight: 800;
+  color: #0b3b30;
+}
+.hi-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.hi-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hi-qty {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0b3b30;
+}
+.hi-pay {
+  font-size: 12px;
+  color: #6b8a7f;
+}
+.hi-status {
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #eef7f0;
+  color: var(--primary);
+  font-weight: 700;
+}
+.hi-actions .btn {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+/* small screens: allow full width */
+@media (max-width: 520px) {
+  .history-item {
+    padding: 10px;
+  }
+  .center-card {
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Total pay box on input screen */
+.total-pay {
+  background: #f1fbf6;
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--primary);
+}
+
+/* History card amount */
+.hi-amount {
+  font-weight: 900;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+/* Table-like history card styles */
+.history-table {
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(10, 30, 20, 0.06);
+  overflow: hidden;
+}
+.history-table .table-body {
+  background: #fff;
+}
+.history-list .history-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr 50px 140px 110px 110px 110px;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f5f7f7;
+}
+.history-list .history-item:last-child {
+  border-bottom: none;
+}
+.time-large {
+  font-weight: 800;
+  font-size: 18px;
+  color: #0b3b30;
+}
+.date-small {
+  font-size: 12px;
+  color: #9fb0af;
+}
+.hi-product .hi-sub {
+  font-size: 12px;
+  color: #9fb0af;
+  margin-top: 6px;
+}
+.hi-qty-col {
+  text-align: center;
+}
+.hi-qty {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  display: inline;
+  font-weight: 800;
+}
+.hi-total-col {
+  text-align: right;
+}
+.badge {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 800;
+  font-size: 12px;
+}
+.badge-method {
+  background: transparent;
+  color: #1b62d6;
+}
+.badge-local {
+  background: transparent;
+  color: #d97706;
+}
+.btn.outline.danger {
+  border-color: #ffd6d6;
+  color: #d9534f;
+  background: #fff6f6;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.card {
+  background: var(--card);
+  padding: 22px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 12px 30px rgba(213, 178, 30, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+}
+.card h3 {
+  margin-top: 0;
+}
+form label {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fff;
+}
+.buttons-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn {
+  background: var(--accent);
+  color: #2b2b2b;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(186, 158, 48, 0.25);
+}
+.btn.small {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Price panel specific tweaks */
+#pricePanel > div {
+  border-radius: 8px;
+  padding: 10px;
+}
+#pricePanel > div:first-child {
+  background: #fffbe6;
+}
+#pricePanel > div:last-child {
+  background: #fff4e6;
+  border: 1px solid rgba(186, 158, 48, 0.12);
+}
+
+/* Modal z-index safety */
+#editModal {
+  z-index: 80;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 7px;
+}
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+@media (min-width: 700px) {
+  .card {
+    padding: 24px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 12px;
+    align-items: end;
+  }
+  form label {
+    grid-column: 1/2;
+  }
+  form select,
+  form input {
+    grid-column: 1/2;
+  }
+  .buttons-row {
+    grid-column: 1/3;
+  }
+}
+@media (max-width: 699px) {
+  .header-row h2 {
+    font-size: 18px;
+  }
+}
+
+/* Mobile improvements: make table scrollable, modal full-width bottom sheet, and reduce paddings */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 12px;
+  }
+  .center-card {
+    width: auto;
+    margin: 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .history-view {
+    padding: 14px;
+    max-height: calc(100vh - 100px);
+  }
+
+  /* allow horizontal scroll for the table on small screens */
+  .history-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table {
+    min-width: 640px;
+  }
+  .table th,
+  .table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  /* compact badges and buttons */
+  .badge,
+  .btn.small {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  /* bottom-sheet style modal for small screens */
+  #editModal {
+    align-items: flex-end !important;
+    justify-content: center !important;
+  }
+  #editModal > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 12px 12px 0 0 !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* make modal action buttons full width stacked */
+  #editForm .btn {
+    width: 100%;
+  }
+  #editForm #editDelete {
+    margin-bottom: 8px;
+  }
+  #editForm > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+}

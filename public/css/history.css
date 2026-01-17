@@ -1,0 +1,324 @@
+/* History page specific styles (extracted from style.css) */
+/* History view specific styling to match the provided screenshot */
+.history-view {
+  width: 100%;
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 30px 42px;
+  border-radius: 22px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+/* Small screens: compact two-column grid (label / value) per row for readability */
+
+/* Medium screens: tighten spacing */
+@media (max-width: 1100px) and (min-width: 881px) {
+  .history-table tbody td {
+    padding: 10px 12px;
+  }
+}
+
+/* Desktop: ensure table looks compact and aligned */
+@media (min-width: 881px) {
+  .history-table thead th {
+    background: transparent;
+  }
+  .history-table tbody td {
+    border-bottom: none;
+  }
+}
+
+/* action buttons styling inside table */
+.history-table .btn.small {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+.badge-method {
+  background: transparent;
+  color: #1b62d6;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 800;
+  display: inline;
+  white-space: nowrap;
+}
+
+.badge-local {
+  background: transparent;
+  color: #d97706;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 800;
+  display: inline;
+  white-space: nowrap;
+}
+
+/* Responsive history tweaks */
+@media (max-width: 900px) {
+  .history-view {
+    padding: 18px;
+  }
+  .history-list .history-item {
+    grid-template-columns: 1fr 1.2fr 40px 110px 0 0 0;
+    gap: 8px;
+  }
+  .hi-qty {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .history-list .history-item {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    align-items: start;
+  }
+  .hi-left {
+    order: 1;
+  }
+  .hi-product {
+    order: 2;
+  }
+  .hi-total-col {
+    order: 3;
+    text-align: right;
+  }
+  .hi-actions-col {
+    order: 4;
+  }
+}
+
+/* Extra small devices — further tighten label area */
+@media (max-width: 400px) {
+  .history-view {
+    padding: 12px;
+  }
+  .history-table td::before {
+    flex: 0 0 56px;
+    font-size: 10px;
+  }
+  .history-table tr {
+    padding: 8px 10px;
+  }
+  .history-table td[data-label="AKSI"] .btn {
+    max-width: 88px;
+  }
+}
+
+/* Make date and time visually consistent */
+.history-table .date-small,
+.history-table .time-large {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  line-height: 1.2;
+}
+
+/* Date color specifically set to black */
+.history-table .date-small {
+  color: #000000;
+}
+
+/* EOD Summary responsive styles */
+.eod-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.eod-summary-item {
+  text-align: center;
+}
+.eod-summary-value {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--primary);
+}
+.eod-summary-label {
+  font-size: 12px;
+  color: #9fb0af;
+}
+.eod-summary-top-cashier {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* Responsive adjustments for EOD summary */
+@media (max-width: 600px) {
+  .eod-summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .eod-summary-value {
+    font-size: 20px;
+  }
+
+  .eod-summary-label {
+    font-size: 11px;
+  }
+
+  .eod-summary-top-cashier {
+    font-size: 16px;
+  }
+
+  .eod-summary-top-amount {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .eod-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .eod-summary-value {
+    font-size: 18px;
+  }
+
+  .eod-summary-label {
+    font-size: 10px;
+  }
+
+  .eod-summary-top-cashier {
+    font-size: 14px;
+  }
+
+  .eod-summary-top-amount {
+    font-size: 12px;
+  }
+}
+/* Ensure consistent font-family across the history table */
+.history-table,
+.history-table th,
+.history-table td,
+.history-table .badge,
+.history-table .btn {
+  font-family: Segoe UI, Arial, Helvetica, sans-serif;
+}
+
+/* Edit modal styles */
+.edit-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 120;
+}
+.edit-modal-overlay[aria-hidden="false"],
+.edit-modal-overlay.open {
+  display: flex;
+}
+.edit-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+.edit-modal-title {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #0b2b2b;
+}
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.edit-label {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+.edit-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eaeb;
+  background: #fff;
+  font-size: 15px;
+}
+.edit-input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.edit-actions .btn {
+  min-width: 96px;
+  padding: 10px 14px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: #111;
+  font-weight: 800;
+}
+.btn.outline.danger {
+  background: #fff5f5;
+  color: #c53030;
+  border: 1px solid #f5c6c6;
+}
+.btn.outline {
+  background: transparent;
+  border: 1px solid #e6e6e6;
+}
+/* ===== MOBILE: SEMUA BARIS SAMA RATA ===== */
+@media (max-width: 880px) {
+  /* setiap baris = 2 kolom tetap */
+  .history-table td {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  /* label kiri */
+  .history-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    color: #6d8f86;
+    text-transform: uppercase;
+  }
+
+  /* value kanan */
+  .history-table td > * {
+    margin: 0;
+    max-width: 100%;
+    word-break: break-word;
+  }
+
+  /* TOTAL, QTY, dll jangan rata kanan */
+  .history-table td[data-label="TOTAL"],
+  .history-table td[data-label="QTY"] {
+    text-align: left;
+  }
+
+  /* AKSI sejajar rapi */
+  .history-table td[data-label="AKSI"] {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .history-table td[data-label="AKSI"] .btn {
+    margin-right: 8px;
+  }
+}

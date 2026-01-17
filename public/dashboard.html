@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analisa Penjualan — RuaRasa</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+
+    <!-- DASHBOARD CSS (PALING BAWAH) -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+
+    <!-- LIB & SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/ui.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="brand">
+          <div class="logo">
+            <img
+              src="asset/LOGO.PNG"
+              alt="RuaRasa"
+              class="site-logo"
+            />
+          </div>
+          <div class="app-name">RuaRasa</div>
+        </div>
+        <div class="header-right">
+          <div class="greeting-wrap"><span id="greeting">Halo, -</span></div>
+          <button
+            class="profile-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <div class="profile-badge">N</div>
+          </button>
+          <div class="profile-dropdown" role="menu">
+            <div class="pd-card">
+              <a href="index.html" class="pd-item active"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 7h16M4 12h16M4 17h16"
+                    stroke="#ba9e30"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span>Input Rekap</span></a
+              >
+              <a href="history.html" class="pd-item"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 12A9 9 0 1 1 12 3v3"
+                    stroke="#6b7280"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span>Riwayat</span></a
+              >
+              <a href="dashboard.html" class="pd-item"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3 3h18v4H3zM3 17h18v4H3zM3 10h18v4H3z"
+                    stroke="#6b7280"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span>Dashboard</span></a
+              >
+              <div class="pd-sep"></div>
+              <a href="login.html" class="pd-item muted logout-link"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M16 17l5-5-5-5M21 12H9"
+                    stroke="#d97706"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span>Logout</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-wrap">
+      <h1 class="dash-title">Analisa Penjualan</h1>
+      <p class="dash-sub">Data dan performa operasional real-time</p>
+
+      <!-- SUMMARY -->
+      <section class="summary-grid">
+        <div class="card-hero">
+          <span class="label">TOTAL OMZET</span>
+          <strong id="sumToday">Rp 0</strong>
+        </div>
+
+        <div class="card">
+          <h4>TRANSAKSI</h4>
+          <div class="big" id="txToday">0</div>
+        </div>
+
+        <div class="card">
+          <h4>QRIS</h4>
+          <div class="big" id="qrisCount">0</div>
+        </div>
+
+        <div class="card">
+          <h4>CASH</h4>
+          <div class="big" id="cashCount">0</div>
+        </div>
+
+        <div class="card">
+          <h4>PENDING SYNC</h4>
+          <div class="big" id="pendingSync">0</div>
+        </div>
+      </section>
+
+      <!-- ROW -->
+      <section class="row">
+        <div class="top-dark">
+          <div>
+            <small>TOP KASIR</small>
+            <div class="who" id="topCashier">-</div>
+            <div class="amount" id="topCashierAmount">Rp 0</div>
+          </div>
+          <div class="top-label">TOP</div>
+        </div>
+
+        <div class="card">
+          <h4>METODE TERPOPULER</h4>
+          <div class="popular" id="popularMethod">-</div>
+        </div>
+      </section>
+
+      <!-- CHART -->
+      <section class="chart-card">
+        <h4>TREN PENJUALAN</h4>
+        <canvas id="incomeChart"></canvas>
+      </section>
+    </main>
+  </body>
+</html>
