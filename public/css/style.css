@@ -1029,3 +1029,11 @@ select {
     gap: 8px;
   }
 }
+
+/* Highlight active dropdown item (profile menu) */
+.pd-card .pd-item.active {
+  background: rgba(186, 158, 48, 0.12);
+  color: var(--accent);
+  font-weight: 800;
+  border-radius: 8px;
+}

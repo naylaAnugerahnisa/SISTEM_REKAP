@@ -56,6 +56,19 @@
   border-radius: 14px;
 }
 
+/* Phone input styling to match other form inputs */
+#phoneInput,
+.phone-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eaeb;
+  background: #fff;
+  font-size: 15px;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
 /* Responsive rules */
 @media (max-width: 880px) {
   .center-card {

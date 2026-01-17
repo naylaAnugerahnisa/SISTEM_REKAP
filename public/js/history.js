@@ -12,6 +12,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   ensureLoggedIn();
 
+  // current editing transaction (used to preserve fields like phone)
+  let currentEditTx = null;
+
   /* =========================
      UTILITIES
   ========================= */
@@ -33,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!window.RuaRasaDB) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align:center;padding:18px">
+            <td colspan="9" style="text-align:center;padding:18px">
             Database tidak tersedia
           </td>
         </tr>`;
@@ -47,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!list || !list.length) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" style="text-align:center;padding:18px">
+            <td colspan="9" style="text-align:center;padding:18px">
               Belum ada transaksi
             </td>
           </tr>`;
@@ -66,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error("[history] render failed", err);
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align:center;padding:18px">
+          <td colspan="9" style="text-align:center;padding:18px">
             Gagal memuat riwayat
           </td>
         </tr>`;
@@ -115,6 +118,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
           <td data-label="PRODUK">
             <strong>${tx.product || "-"}</strong>
+          </td>
+
+          <td data-label="NOMOR HP">
+            ${tx.phone || tx.phone_number || "-"}
           </td>
 
           <td data-label="JUMLAH">
@@ -198,6 +205,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("editProduct").value = tx.product;
     document.getElementById("editQty").value = tx.quantity;
     document.getElementById("editPayment").value = tx.payment;
+    // populate phone input in modal and keep reference to original tx
+    const editPhoneEl = document.getElementById("editPhone");
+    if (editPhoneEl) editPhoneEl.value = tx.phone || tx.phone_number || "";
+    currentEditTx = tx;
 
     // show delete button in modal and attach handler
     const editDelete = document.getElementById("editDelete");
@@ -243,6 +254,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const product = document.getElementById("editProduct").value;
     const qty = Number(document.getElementById("editQty").value);
     const payment = document.getElementById("editPayment").value;
+    const phone =
+      document.getElementById("editPhone") &&
+      document.getElementById("editPhone").value
+        ? document.getElementById("editPhone").value.trim()
+        : (currentEditTx &&
+            (currentEditTx.phone || currentEditTx.phone_number)) ||
+          null;
 
     const priceMap = {
       "Immersive Studio": 25000,
@@ -251,17 +269,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const unit = priceMap[product] || 0;
 
-    await RuaRasaDB.updateTransaction({
-      id: id,
-      local_id: id,
+    // preserve existing fields from the original tx (local_id, cashier, synced)
+    const payload = {
+      id: Number(id),
+      local_id: currentEditTx.local_id, // ✅ JANGAN PERNAH DIUBAH
       product,
       quantity: qty,
       unit_price: unit,
       total_price: unit * qty,
       payment,
+      phone: phone,
+      cashier: currentEditTx.cashier,
       timestamp: new Date().toISOString(),
-      synced: false,
-    });
+      synced: currentEditTx.synced,
+      closed_date: currentEditTx.closed_date ?? null,
+    };
+
+    await RuaRasaDB.updateTransaction(payload);
 
     const m = document.getElementById("editModal");
     if (m) {
@@ -272,6 +296,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // hide modal delete button after save
     const editDeleteBtn = document.getElementById("editDelete");
     if (editDeleteBtn) editDeleteBtn.style.display = "none";
+    // clear currentEditTx reference and re-render
+    currentEditTx = null;
     render();
   };
 

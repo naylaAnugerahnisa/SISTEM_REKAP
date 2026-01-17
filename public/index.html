@@ -91,6 +91,11 @@
         </div>
       </div>
 
+      <div class="field" style="margin-top:16px">
+        <div class="field-label">4. NOMOR HP (opsional)</div>
+        <input id="phoneInput" type="tel" placeholder="Masukkan nomor HP pembeli" class="edit-input" style="width:100%;margin-top:8px" />
+      </div>
+
       <div style="margin-top:22px">
         <button id="saveBtn" class="save-btn">Simpan Transaksi →</button>
       </div>
@@ -207,6 +212,8 @@
         var product = selectedProduct;
         var qty = parseInt(qtyEl.value, 10);
         var payment = paymentInput.value || 'CASH';
+        var phoneInputEl = document.getElementById('phoneInput');
+        var phone = phoneInputEl ? (phoneInputEl.value || '').trim() : '';
 
         if (!product || product.trim() === '') { if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Pilih produk'); else alert('Pilih produk'); return; }
         if (!qty || qty < 1) { if (window.AppUI && window.AppUI.showAlert) window.AppUI.showAlert('Jumlah minimal 1'); else alert('Jumlah minimal 1'); return; }
@@ -217,6 +224,7 @@
         var tx = {
           local_id: local_id,
           product: product,
+          phone: phone,
           quantity: qty,
           unit_price: unitPrice,
           total_price: unitPrice * qty,

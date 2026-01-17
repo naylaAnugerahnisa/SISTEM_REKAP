@@ -117,6 +117,23 @@
         });
       });
     }
+
+    // Highlight profile dropdown item that matches current page
+    try {
+      const currentFile =
+        (window.location.pathname || "").split("/").pop() || "index.html";
+      const pdItems = document.querySelectorAll(".pd-card .pd-item");
+      if (pdItems && pdItems.length) {
+        pdItems.forEach(function (item) {
+          const href = item.getAttribute("href") || "";
+          const target = href.split("/").pop();
+          if (target === currentFile) item.classList.add("active");
+          else item.classList.remove("active");
+        });
+      }
+    } catch (e) {
+      // ignore
+    }
   });
 
   // expose

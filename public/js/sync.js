@@ -1,7 +1,7 @@
 // sync.js — IndexedDB -> Google Sheets (NO CORS, NO PREFLIGHT)
 (function (window) {
   const GAS_ENDPOINT =
-    "https://script.google.com/macros/s/AKfycbxf4SugX_7y2Xum02di5YU7-IAgCn2ZcJwI2q3mcSqE6QP9ZVpRk5EWryqmPPsmiVo/exec";
+    "https://script.google.com/macros/s/AKfycbybnFOS762R_4LgKhHEesJeh7DXgI11lp2OKSu_Gx40uqNpC2ejlc-706cnvh6_iimb/exec";
 
   function isOnline() {
     return navigator.onLine;
@@ -12,10 +12,18 @@
     return (list || []).filter((t) => !t.synced);
   }
 
-  async function markAsSynced(items) {
-    items.forEach((it) => (it.synced = true));
-    return RuaRasaDB.updateTransactions(items);
-  }
+ async function markAsSynced(items) {
+  items.forEach((it) => {
+    it.synced = true;
+
+    // 🔥 PENTING: jangan pernah simpan local_id null
+    if (it.local_id == null) {
+      delete it.local_id;
+    }
+  });
+
+  return RuaRasaDB.updateTransactions(items);
+}
 
   async function syncOnce() {
     console.log("🔄 Sync dipanggil");
@@ -47,11 +55,25 @@
     }
 
     try {
-      await fetch(GAS_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify({ transactions: unsynced }),
-      });
+      const payload = {
+  transactions: unsynced.map(t => ({
+    local_id: t.local_id,
+    cashier: t.cashier,
+    no_telp: t.phone || "", // ⬅️ INI KUNCI
+    product: t.product,
+    quantity: t.quantity,
+    payment: t.payment,
+    timestamp: t.timestamp
+  }))
+};
+
+console.log("DATA DIKIRIM:", payload);
+
+await fetch(GAS_ENDPOINT, {
+  method: "POST",
+  mode: "no-cors",
+  body: JSON.stringify(payload),
+});
 
       await markAsSynced(unsynced);
 
